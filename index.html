@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>АвтоПрофи — автосервис</title>
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
+    }
+
+    body {
+
+      margin: 0;
+
+      font-family: Arial, sans-serif;
+
+      background: #0b1120;
+
+      color: #ffffff;
+
+    }
+
+    header {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      padding: 22px 8%;
+
+      background: #111a2b;
+
+      border-bottom: 1px solid #263249;
+
+    }
+
+    .logo {
+
+      font-size: 24px;
+
+      font-weight: bold;
+
+    }
+
+    .logo span {
+
+      color: #f59e0b;
+
+    }
+
+    .hero {
+
+      max-width: 1100px;
+
+      margin: 0 auto;
+
+      padding: 90px 24px 60px;
+
+    }
+
+    .tag {
+
+      color: #f59e0b;
+
+      font-weight: bold;
+
+      letter-spacing: 2px;
+
+    }
+
+    h1 {
+
+      max-width: 750px;
+
+      font-size: clamp(38px, 6vw, 66px);
+
+      line-height: 1.08;
+
+      margin: 24px 0;
+
+    }
+
+    .description {
+
+      max-width: 580px;
+
+      color: #aab6ca;
+
+      font-size: 18px;
+
+      line-height: 1.7;
+
+    }
+
+    .button {
+
+      display: inline-block;
+
+      margin-top: 24px;
+
+      padding: 16px 25px;
+
+      background: #f59e0b;
+
+      color: #111827;
+
+      text-decoration: none;
+
+      border-radius: 8px;
+
+      font-weight: bold;
+
+    }
+
+    .services {
+
+      max-width: 1100px;
+
+      margin: 0 auto;
+
+      padding: 20px 24px 80px;
+
+    }
+
+    .services h2 {
+
+      font-size: 32px;
+
+      margin-bottom: 28px;
+
+    }
+
+    .cards {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 20px;
+
+    }
+
+    .card {
+
+      background: #151f32;
+
+      border: 1px solid #29364d;
+
+      border-radius: 14px;
+
+      padding: 26px;
+
+    }
+
+    .card .number {
+
+      color: #f59e0b;
+
+      font-size: 14px;
+
+      font-weight: bold;
+
+    }
+
+    .card p {
+
+      color: #aab6ca;
+
+      line-height: 1.6;
+
+    }
+
+    footer {
+
+      padding: 25px;
+
+      text-align: center;
+
+      color: #8793a8;
+
+      border-top: 1px solid #263249;
+
+    }
+.car-photo {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-top: 32px;
+  border: 1px solid #29364d;
+}
+    @media (max-width: 700px) {
+
+      header {
+
+        padding: 20px 24px;
+
+      }
+
+      .hero {
+
+        padding-top: 60px;
+
+      }
+
+      .cards {
+
+        grid-template-columns: 1fr;
+
+      }
+
+    }
+.corvette {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin-top: 60px;
+  padding: 30px;
+  background: #111827;
+  border: 1px solid #29364d;
+  border-radius: 20px;
+}
+
+.corvette-info {
+  flex: 1;
+}
+
+.eyebrow {
+  color: #ff6b35;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.corvette h2 {
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.corvette-info > p:not(.eyebrow) {
+  color: #aab4c5;
+  line-height: 1.7;
+}
+
+.corvette-photo {
+  width: 45%;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.corvette-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 14px 20px;
+  background: #ff6b35;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .corvette {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .corvette-photo {
+    width: 100%;
+  }
+}.contacts {
+  margin-top: 60px;
+  padding: 45px 25px;
+  text-align: center;
+  background: #111827;
+  border: 1px solid #29364d;
+  border-radius: 20px;
+}
+
+.contacts h2 {
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.contacts > p:not(.eyebrow) {
+  color: #aab4c5;
+  line-height: 1.7;
+}
+
+.contact-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 15px 24px;
+  color: white;
+  background: #ff6b35;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.contact-button:hover {
+  background: #ff8557;
+  transform: translateY(-2px);
+}
+
+.contact-note {
+  margin-top: 25px;
+  font-size: 13px;
+}.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 450px;
+  margin: 25px auto 0;
+}
+
+.booking-form input,
+.booking-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  color: white;
+  background: #0b1120;
+  border: 1px solid #29364d;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.booking-form button {
+  padding: 15px;
+  color: white;
+  background: #ff6b35;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.booking-form button:hover {
+  background: #ff8557;
+}
+
+#form-message {
+  color: #aab4c5;
+}.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 45px 0;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 20px 0;
+}
+
+.hero-description {
+  max-width: 480px;
+  color: #aab4c5;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.hero-button,
+.hero-secondary {
+  display: inline-block;
+  padding: 14px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero-button {
+  background: #ff6b35;
+  color: white;
+}
+
+.hero-secondary {
+  border: 1px solid #46536a;
+  color: white;
+}
+
+.hero-button:hover,
+.hero-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.hero .car-photo {
+  width: 45%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .car-photo {
+    width: 100%;
+  }
+}@media (max-width: 600px) {
+  body {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 38px;
+    letter-spacing: -1px;
+  }
+
+  .hero {
+    gap: 24px;
+    padding: 25px 0;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-button,
+  .hero-secondary {
+    text-align: center;
+  }
+
+  .corvette {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .corvette h2 {
+    font-size: 26px;
+  }
+
+  .contacts {
+    padding: 30px 18px;
+  }
+
+  .contacts h2 {
+    font-size: 26px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}@media (max-width: 400px) {
+  body {
+    padding: 12px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero .car-photo {
+    max-height: 240px;
+  }
+
+  .corvette h2 {
+    font-size: 23px;
+  }
+
+  .booking-form input,
+  .booking-form select,
+  .booking-form button {
+    font-size: 16px;
+  }
+}
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo">Авто<span>Профи</span></div>
+
+    <div>Ремонт и обслуживание</div>
+
+  </header>
+
+  <main>
+
+    <section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">АВТОСЕРВИС • МОЩНОСТЬ • НАДЁЖНОСТЬ</p>
+
+    <h1>
+      Твой автомобиль.<br>
+      Наш характер.
+    </h1>
+
+    <p class="hero-description">
+      Профессиональное обслуживание и ремонт автомобилей.
+      От ежедневных машин до легендарных спорткаров.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contacts" class="hero-button">Записаться</a>
+      <a href="#services" class="hero-secondary">Наши услуги</a>
+    </div>
+  </div>
+
+  <img
+    src="corvette.jpg"
+    alt="Автомобиль в автосервисе"
+    class="car-photo"
+  >
+</section>
+<section class="corvette">
+  <div class="corvette-info">
+    <p class="eyebrow">ЛЕГЕНДА AMERICAN MUSCLE</p>
+    <h2>Chevrolet Corvette C6</h2>
+    <p>
+      Яркий характер, мощный двигатель и культовый дизайн.
+      Доверь обслуживание своего спорткара профессионалам.
+    </p>
+    <a href="#contacts" class="corvette-button">
+      Записаться на обслуживание
+    </a>
+  </div>
+
+  <img
+    src="car.jpg"
+    alt="Автомобиль в автосервисе"
+    class="corvette-photo"
+  >
+</section>
+    <section class="services" id="services">
+
+      <h2>Чем мы поможем</h2>
+
+      <div class="cards">
+
+        <article class="card">
+
+          <div class="number">01 / ДИАГНОСТИКА</div>
+
+          <h3>Проверка автомобиля</h3>
+
+          <p>Поможем выявить неисправности и определить причину проблемы.</p>
+
+        </article>
+
+        <article class="card">
+
+          <div class="number">02 / ОБСЛУЖИВАНИЕ</div>
+
+          <h3>Замена масла</h3>
+
+          <p>Регулярное техническое обслуживание и замена расходников.</p>
+
+        </article>
+
+        <article class="card">
+
+          <div class="number">03 / РЕМОНТ</div>
+
+          <h3>Ремонт двигателя</h3>
+
+          <p>Проверка состояния двигателя и поиск возможных неисправностей.</p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    Учебный проект «АвтоПрофи» · 2026
+
+  </footer>
+<section class="contacts" id="contacts">
+  <p class="eyebrow">МЫ НА СВЯЗИ</p>
+  <h2>Запишись на обслуживание</h2>
+  <p>Расскажи, что нужно сделать с твоим автомобилем.</p>
+<form class="booking-form" id="booking-form">
+  <input type="text" name="name" placeholder="Твоё имя" required>
+
+  <input type="tel" name="phone" placeholder="Номер телефона" required>
+
+  <select name="service" required>
+    <option value="">Выбери услугу</option>
+    <option>Диагностика автомобиля</option>
+    <option>Ремонт двигателя</option>
+    <option>Замена масла</option>
+    <option>Обслуживание Corvette C6</option>
+  </select>
+
+  <button type="submit">Отправить заявку</button>
+
+  <p id="form-message"></p>
+</form>
+  <a class="contact-button" href="tel:+79990000000">
+    Позвонить в автосервис
+  </a>
+
+  <p class="contact-note">
+    АвтоПрофи — забота о твоём автомобиле
+  </p>
+</section>
+<script>
+  const bookingForm = document.getElementById("booking-form");
+  const formMessage = document.getElementById("form-message");
+
+  bookingForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = bookingForm.elements["name"].value.trim();
+
+    formMessage.textContent =
+      "Спасибо, " + name + "! Форма заполнена. Для отправки заявки нужно подключить сервис.";
+
+    bookingForm.reset();
+  });
+</script>
+</body>
+
+</html>
